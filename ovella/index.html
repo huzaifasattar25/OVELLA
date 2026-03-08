@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ovella Dose Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+       <h1><i class="fa-solid fa-notes-medical"></i> Ovella Dose Tracker</h1>
+        <p>Your personal medication assistant</p>
+    </header>
+
+    <main class="container">
+        <section class="dashboard">
+            <div class="card fade-in" style="animation-delay: 0.1s;">
+                <h2><i class="fa-solid fa-clipboard-check"></i> Taken Today</h2>
+                <ul id="takenList" class="med-list"></ul>
+            </div>
+            <div class="card missed fade-in" style="animation-delay: 0.2s;">
+                <h2><i class="fa-solid fa-circle-exclamation"></i> Overdue / Missed</h2>
+                <ul id="missedList" class="med-list"></ul>
+            </div>
+            <div class="card upcoming fade-in" style="animation-delay: 0.3s;">
+                <h2><i class="fa-solid fa-clock"></i> Upcoming Reminders</h2>
+                <ul id="upcomingList" class="med-list"></ul>
+            </div>
+        </section>
+
+        <section class="form-section fade-in" style="animation-delay: 0.4s;">
+            <h2><i class="fa-solid fa-pills"></i> Add New Medication</h2>
+            <form id="medicineForm">
+                <div class="input-group">
+                    <input type="text" id="name" placeholder="Medicine Name" required>
+                    <input type="text" id="dose" placeholder="e.g., 500mg">
+                    <input type="number" id="pills" placeholder="Total Pills">
+                    <input type="time" id="time" required>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fa-solid fa-plus"></i> Add Medicine</button>
+            </form>
+        </section>
+
+        <section class="calendar-container fade-in" style="animation-delay: 0.5s;">
+            <div class="calendar-header">
+                <button onclick="prevMonth()" class="btn-icon"><i class="fa-solid fa-chevron-left"></i></button>
+                <h2 id="monthYear"></h2>
+                <button onclick="nextMonth()" class="btn-icon"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="weekdays">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div id="calendar"></div>
+        </section>
+    </main>
+
+    <button class="btn-emergency pulse" onclick="emergency()">
+        <i class="fa-solid fa-truck-medical"></i> Assist
+    </button>
+
+    <div id="chatContainer" class="chat-container hidden">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-robot"></i> MediBot Support</h3>
+            <button onclick="closeChat()" class="btn-close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <div class="chat-quick-buttons">
+            <button onclick="faq('sideEffects')">Side Effects</button>
+            <button onclick="faq('interactions')">Interactions</button>
+            <button onclick="faq('dosing')">Dosing</button>
+            <button onclick="faq('missedDose')">Missed Dose</button>
+            <button onclick="callDoctor()" class="call-doc"><i class="fa-solid fa-phone"></i> Call Doctor</button>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userMessage" placeholder="Type a medical question..." onkeypress="handleEnter(event)">
+            <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
